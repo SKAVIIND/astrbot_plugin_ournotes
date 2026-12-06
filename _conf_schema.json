@@ -1,0 +1,87 @@
+{
+  "enabled": {
+    "type": "bool",
+    "description": "启用 Our Notes 检索",
+    "default": true
+  },
+  "data_base": {
+    "type": "string",
+    "description": "MasterData 数据源",
+    "default": "https://metadata.bdon.moe",
+    "hint": "上游社区数据入口，路径为 /master/*.json。"
+  },
+  "cache_ttl_hours": {
+    "type": "float",
+    "description": "本地缓存有效期（小时）",
+    "default": 6.0
+  },
+  "auto_sync": {
+    "type": "bool",
+    "description": "自动同步数据",
+    "default": true
+  },
+  "sync_interval_seconds": {
+    "type": "int",
+    "description": "同步检查间隔（秒）",
+    "default": 21600,
+    "hint": "默认 6 小时。最小 300 秒。"
+  },
+  "default_locale": {
+    "type": "string",
+    "description": "默认回复语言",
+    "default": "zh",
+    "options": [
+      "zh",
+      "en",
+      "ja"
+    ]
+  },
+  "enable_commands": {
+    "type": "bool",
+    "description": "启用 /查曲 等指令",
+    "default": true
+  },
+  "enable_llm_tools": {
+    "type": "bool",
+    "description": "启用 LLM 工具（自然语言查询）",
+    "default": true
+  },
+  "page_size": {
+    "type": "int",
+    "description": "列表每页条数",
+    "default": 16
+  },
+  "http_timeout_seconds": {
+    "type": "int",
+    "description": "下载超时（秒）",
+    "default": 20
+  },
+  "enable_images": {
+    "type": "bool",
+    "description": "启用图片回复",
+    "default": true,
+    "hint": "关闭后只返回文本。"
+  },
+  "asset_api": {
+    "type": "string",
+    "description": "图片资源服务",
+    "default": "https://assets.bdon.moe"
+  },
+  "asset_language": {
+    "type": "string",
+    "description": "图片语言",
+    "default": "zh-Hans",
+    "options": [
+      "zh-Hans",
+      "zh-Hant",
+      "ja",
+      "en",
+      "ko"
+    ]
+  },
+  "image_retention_minutes": {
+    "type": "int",
+    "description": "生成图片保留时长（分钟）",
+    "default": 60
+  }
+}
