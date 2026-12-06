@@ -2,7 +2,10 @@
 
 AstrBot 插件，用于查询《BanG Dream! Our Notes》的曲目、谱面和卡牌。
 
-改造自 [NeriWST/ournotes-qq-bot](https://github.com/NeriWST/ournotes-qq-bot)（MIT）：
+> 本项目改编自 [NeriWST/ournotes-qq-bot](https://github.com/NeriWST/ournotes-qq-bot)
+> （作者 Bilibili @Adeliae，MIT License）。原项目的 QQ 官方机器人接入、CLI 和菜单被移除，
+> 数据缓存与检索逻辑保留并适配为 AstrBot 插件。详见 [THIRD_PARTY.md](THIRD_PARTY.md)。
+
 
 - **保留**：MasterData 缓存、归一化检索、角色别名、罗马字搜索、模糊匹配、分页、文案和图片渲染；
 - **移除**：qq-botpy WebSocket 框架、CLI 启动器、QQ 菜单和菜单安装。
@@ -109,6 +112,23 @@ data/plugin_data/astrbot_plugin_ournotes/
 | `http_timeout_seconds` | 20 | 下载超时 |
 
 首次启动会在后台同步数据（约 20 秒），期间指令会提示“数据尚未就绪”。
+
+
+## 原项目
+
+- 仓库：[NeriWST/ournotes-qq-bot](https://github.com/NeriWST/ournotes-qq-bot)
+- 作者：Bilibili @Adeliae
+- 许可：MIT License
+
+本插件保留了原项目的 `ournotes/data.py`、`commands.py`、`i18n.py`、`visuals.py`、
+`chart_data.py`，并做了以下适配：
+
+- 移除 qq-botpy WebSocket 接入、CLI 启动器、QQ 菜单安装；
+- 移除已失效的 `/version/latest.json` 版本接口，改用 master 表内容 hash；
+- 图片和谱面改从 `assets.bdon.moe` 的新路径规则读取；
+- 增加 AstrBot 指令、LLM 工具、定时同步和图片回复。
+
+完整说明见 [THIRD_PARTY.md](THIRD_PARTY.md)。
 
 ## 许可
 

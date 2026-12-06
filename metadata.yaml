@@ -1,5 +1,5 @@
 name: astrbot_plugin_ournotes
-desc: "《BanG Dream! Our Notes》曲目/卡牌/谱面检索：本地缓存 MasterData，支持模糊搜索、角色别名、罗马字和图片回复"
+desc: "《BanG Dream! Our Notes》曲目/卡牌/谱面检索（改编自 NeriWST/ournotes-qq-bot，MIT）"
 short_desc: "查曲、查卡、查谱面，数据来自 metadata.bdon.moe"
 author: SKAVIIND
 version: 0.2.0
