@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 from .data import Chart
+from .paths import plugin_data_dir
 
 
 # 上游改为 assets.bdon.moe 的发布目录：/{language}/Live/MusicScore/<chart_file>/<name>.json
@@ -61,7 +62,7 @@ def load_chart_score(
 ) -> dict:
     """Return validated score data; use a stale cache if the network is unavailable."""
     url = chart_url(chart, language)
-    cache = cache_dir or CHART_CACHE_DIR or Path(__file__).resolve().parent.parent / "data" / "chart-cache"
+    cache = cache_dir or CHART_CACHE_DIR or (plugin_data_dir() / "chart-cache")
     name = chart.chart_file.replace("/", "_") + ".json"
     path = cache / name
     cached: dict | None = None

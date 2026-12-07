@@ -61,11 +61,10 @@ class OurNotesPlugin(Star):
         try:
             data_dir = StarTools.get_data_dir(PLUGIN_NAME)
         except Exception:
-            logger.warning("[ournotes] 获取数据目录失败，降级到插件目录", exc_info=True)
-            from pathlib import Path
+            logger.warning("[ournotes] 获取数据目录失败，降级到 plugin_data", exc_info=True)
+            from .ournotes.paths import plugin_data_dir
 
-            data_dir = Path(__file__).resolve().parent / "data"
-            data_dir.mkdir(parents=True, exist_ok=True)
+            data_dir = plugin_data_dir()
 
         if not self._cfg_bool("enabled", True):
             logger.info("[ournotes] 插件已加载，但 enabled=false")

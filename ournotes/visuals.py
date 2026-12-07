@@ -12,6 +12,7 @@ from urllib.request import Request, urlopen
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 from .data import Card, Chart, Song, localized_text
+from .paths import plugin_data_dir
 
 
 PAPER = "#FFF9F1"
@@ -75,7 +76,7 @@ def _asset(url: str, size: tuple[int, int]) -> Image.Image | None:
     if not url:
         return None
     try:
-        root = Path(ASSET_CACHE_DIR) if ASSET_CACHE_DIR is not None else Path(__file__).resolve().parent.parent / "data"
+        root = Path(ASSET_CACHE_DIR) if ASSET_CACHE_DIR is not None else plugin_data_dir()
         cache = root / "asset-cache"
         cache.mkdir(parents=True, exist_ok=True)
         path = cache / (hashlib.sha256(url.encode()).hexdigest() + ".png")
